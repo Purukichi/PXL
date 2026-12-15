@@ -657,7 +657,7 @@ export default function App() {
         <div className="topbar-inner">
           <div className="logo">PXL</div>
           <div className="nav-spacer"/>
-          <a className="nav-link" href="https://x.com/Purukichi3" target="_blank" rel="noopener noreferrer">{'> ⇀ <'}</a>
+          <a className="nav-link" href="https://x.com/Purukichi3" target="_blank" rel="noopener noreferrer" aria-label="Author on X" title="Author on X">{'> ⇀ <'}</a>
           <div style={{ position: 'relative' }}>
             <button className={`ic-btn${openMenu === 'keys' ? ' on' : ''}`} title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"
               onClick={e => { e.stopPropagation(); toggleMenu('keys'); }}>
@@ -942,8 +942,8 @@ export default function App() {
                         }}
                       />
                     )}
-                    {!imgSrc && pvW > 180 && pvH > 120 && (
-                      <div className="drop-hint">
+                    {!imgSrc && pvW > 120 && pvH > 64 && (
+                      <div className={`drop-hint${pvW < 260 || pvH < 150 ? ' compact' : ''}`}>
                         <div className="dh-icon"><Ic.drop/></div>
                         <div className="dh-title">Drop an image</div>
                         <div className="dh-sub">or <b>browse</b> · paste with ⌘V</div>
